@@ -1,0 +1,164 @@
+/* Employment Passport — prototype v0.5 stylesheet */
+
+:root {
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --primary: #4f46e5;
+  --primary-dark: #4338ca;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --ok: #16a34a;
+  --ok-bg: #dcfce7;
+  --warn: #b45309;
+  --warn-bg: #fef3c7;
+  --danger: #dc2626;
+  --danger-bg: #fee2e2;
+  --radius: 10px;
+  --shadow: 0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.04);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* ---- top app bar ---- */
+.appbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.logo {
+  width: 38px; height: 38px;
+  display: grid; place-items: center;
+  background: var(--primary); color: #fff;
+  border-radius: 9px; font-weight: 700; letter-spacing: .5px;
+}
+.brand-title { font-weight: 700; font-size: 17px; }
+.brand-sub { font-size: 12px; color: var(--muted); }
+.pill {
+  background: #eef2ff; color: var(--primary);
+  border-radius: 999px; padding: 1px 8px; font-size: 11px; font-weight: 600;
+}
+.userbox { font-size: 14px; color: var(--muted); display: flex; align-items: center; gap: 10px; }
+.userbox b { color: var(--text); }
+
+.wrap { max-width: 980px; margin: 22px auto; padding: 0 16px; }
+.foot {
+  text-align: center; color: var(--muted); font-size: 12px;
+  padding: 24px 0 40px;
+}
+
+/* ---- tabs ---- */
+.tabs {
+  display: flex; gap: 4px; flex-wrap: wrap;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 18px;
+}
+.tab {
+  padding: 9px 16px; cursor: pointer; border: none; background: none;
+  color: var(--muted); font-size: 14px; font-weight: 600;
+  border-bottom: 2px solid transparent; margin-bottom: -1px;
+}
+.tab:hover { color: var(--text); }
+.tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+/* ---- cards ---- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 18px;
+  overflow: hidden;
+}
+.card-head {
+  padding: 14px 18px; border-bottom: 1px solid var(--border);
+  font-weight: 700;
+}
+.card-head .sub { font-weight: 400; color: var(--muted); font-size: 13px; }
+.card-body { padding: 18px; }
+
+/* ---- stat grid ---- */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px,1fr)); gap: 14px; }
+.stat {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 16px; text-align: center; box-shadow: var(--shadow);
+}
+.stat .n { font-size: 30px; font-weight: 800; color: var(--primary); }
+.stat .l { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+
+/* ---- tables ---- */
+table.grid { border-collapse: collapse; width: 100%; font-size: 14px; }
+table.grid th {
+  text-align: left; padding: 9px 10px; color: var(--muted);
+  font-size: 12px; text-transform: uppercase; letter-spacing: .4px;
+  border-bottom: 2px solid var(--border);
+}
+table.grid td { padding: 9px 10px; border-bottom: 1px solid var(--border); }
+table.grid tr:last-child td { border-bottom: none; }
+.mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12px; color: var(--muted); }
+
+/* ---- forms ---- */
+.formrow { margin: 12px 0; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.formrow label { width: 150px; font-weight: 600; font-size: 13px; }
+input[type=text], input[type=password], input[type=number], select {
+  font: inherit; padding: 8px 10px; border: 1px solid var(--border);
+  border-radius: 8px; background: #fff; min-width: 220px;
+}
+input:focus, select:focus { outline: 2px solid #c7d2fe; border-color: var(--primary); }
+
+/* ---- buttons ---- */
+button {
+  font: inherit; font-weight: 600; cursor: pointer;
+  padding: 8px 15px; border-radius: 8px; border: 1px solid var(--border);
+  background: #fff; color: var(--text);
+}
+button:hover { background: #f9fafb; }
+button.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+button.primary:hover { background: var(--primary-dark); }
+button.ghost { background: none; }
+button.sm { padding: 4px 10px; font-size: 13px; }
+button.danger { color: var(--danger); border-color: #fca5a5; }
+button.danger:hover { background: var(--danger-bg); }
+a.link { color: var(--primary); cursor: pointer; text-decoration: none; }
+a.link:hover { text-decoration: underline; }
+
+/* ---- badges ---- */
+.badge { font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px; display: inline-block; }
+.b-ok { background: var(--ok-bg); color: var(--ok); }
+.b-wait { background: var(--warn-bg); color: var(--warn); }
+.b-bad { background: var(--danger-bg); color: var(--danger); }
+.b-neutral { background: #eef2ff; color: var(--primary); }
+
+.hint { font-size: 13px; color: var(--muted); }
+.empty { color: var(--muted); font-style: italic; padding: 6px 0; }
+.score-bar { background: var(--border); border-radius: 999px; height: 7px; width: 90px; display: inline-block; vertical-align: middle; overflow: hidden; }
+.score-bar > i { display: block; height: 100%; background: var(--ok); }
+
+/* ---- login ---- */
+.loginwrap { max-width: 400px; margin: 40px auto; }
+.loginwrap .card-body { padding: 22px; }
+
+/* ---- toasts ---- */
+.toast-wrap { position: fixed; bottom: 18px; right: 18px; display: flex; flex-direction: column; gap: 10px; z-index: 50; }
+.toast {
+  background: #111827; color: #fff; padding: 11px 16px; border-radius: 9px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.25); font-size: 14px; max-width: 340px;
+  animation: slidein .18s ease-out;
+}
+.toast.ok { background: #065f46; }
+.toast.bad { background: #991b1b; }
+@keyframes slidein { from { transform: translateY(10px); opacity: 0; } to { transform: none; opacity: 1; } }
